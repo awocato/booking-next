@@ -16,7 +16,6 @@ export async function fetchResults(searchParams: SearchParams) {
     }
   }
 
-  console.log("scraping url >>>", url.href);
 
   const body = {
     source: "universal",
@@ -146,7 +145,7 @@ export async function fetchResults(searchParams: SearchParams) {
 
       return result;
     })
-    .catch((err) => console.log(err));
+    .catch(() => console.error("Oxylabs scrape failed"));
 
   return response;
 }
